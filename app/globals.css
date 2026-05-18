@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #030712;
+  color: #eef6ff;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+.cyber-shell {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,159,28,.16), transparent 28%),
+    radial-gradient(circle at 85% 5%, rgba(25,211,255,.14), transparent 32%),
+    linear-gradient(180deg, #06101e 0%, #030712 50%, #02040a 100%);
+}
+.scanline::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.025), rgba(255,255,255,.025) 1px, transparent 1px, transparent 4px);
+  mix-blend-mode: screen;
+}
+.hexagon { clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); }
+.mapboxgl-ctrl-logo, .mapboxgl-ctrl-attrib { display: none !important; }

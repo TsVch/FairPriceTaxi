@@ -1,0 +1,55 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql" url = env("DATABASE_URL") }
+
+enum Role { DRIVER PASSENGER ADMIN }
+enum RideStatus { REQUESTED ACCEPTED ACTIVE COMPLETED CANCELLED }
+enum Tariff { Economy Comfort Business }
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  role      Role
+  createdAt DateTime @default(now())
+  driver    Driver?
+  passenger Passenger?
+}
+
+model Driver {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id])
+  rating         Float    @default(4.8)
+  plan           String   @default("Free")
+  commissionRate Float    @default(0.07)
+  currentH3      String?
+  online         Boolean  @default(false)
+  rides          Ride[]
+}
+
+model Passenger {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id])
+  plan   String @default("Ride Plus")
+  rides  Ride[]
+}
+
+model Ride {
+  id             String     @id @default(cuid())
+  passengerId    String
+  passenger      Passenger  @relation(fields: [passengerId], references: [id])
+  driverId       String?
+  driver         Driver?    @relation(fields: [driverId], references: [id])
+  tariff         Tariff
+  status         RideStatus @default(REQUESTED)
+  pickupLat      Float
+  pickupLng      Float
+  dropoffLat     Float
+  dropoffLng     Float
+  lockedKBalance Float
+  estimate       Float
+  finalFare      Float?
+  createdAt      DateTime   @default(now())
+  completedAt    DateTime?
+}

@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: taximeter
+      POSTGRES_PASSWORD: taximeter
+      POSTGRES_DB: taximeter
+    ports: ["5432:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://taximeter:taximeter@postgres:5432/taximeter?schema=public
+      JWT_SECRET: docker-dev-secret
+    ports: ["3000:3000"]
+    depends_on: [postgres]
+volumes:
+  postgres_data:

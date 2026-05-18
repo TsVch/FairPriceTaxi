@@ -1,0 +1,6 @@
+import Link from "next/link";
+import { Activity, Cpu, Gauge } from "lucide-react";
+
+export function DashboardShell({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
+  return <main className="min-h-screen px-4 py-5 md:px-8"><nav className="mx-auto mb-5 flex max-w-7xl flex-wrap items-center justify-between gap-3 rounded-3xl border border-line bg-panel/70 p-4 backdrop-blur"><Link href="/" className="flex items-center gap-3 font-black"><Gauge className="text-taxi" /> TAXIMETER PRO</Link><div className="flex gap-2 text-xs font-bold uppercase tracking-widest text-slate-300"><Link href="/driver">Driver</Link><Link href="/passenger">Passenger</Link><Link href="/admin">Admin</Link></div></nav><section className="mx-auto max-w-7xl"><div className="mb-5 flex items-end justify-between gap-4"><div><p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.35em] text-cyanx"><Activity className="h-4 w-4" /> Live cooperative telemetry</p><h1 className="mt-2 text-4xl font-black md:text-6xl">{title}</h1><p className="mt-2 text-slate-300">{subtitle}</p></div><div className="hidden rounded-2xl border border-taxi/40 bg-taxi/10 p-4 text-taxi md:block"><Cpu /></div></div>{children}</section></main>;
+}
